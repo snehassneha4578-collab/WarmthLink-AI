@@ -5,7 +5,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from .models import DonationIn, RequestIn, ClaimIn
-from .aws_store import sync_records, AWS_REGION, DYNAMODB_TABLE
+from .aws_store import sync_records, restore_records, AWS_REGION, DYNAMODB_TABLE
 
 BASE = Path(__file__).resolve().parent.parent
 DB_PATH = BASE / "warmthlink.db"
@@ -52,6 +52,8 @@ def init_db():
             WHERE remaining_quantity=0 AND status!='delivered'
         """)
 init_db()
+with db() as con:
+    RECOVERY_COUNTS = restore_records(con)
 
 @app.get("/")
 def home():
