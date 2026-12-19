@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: WarmthLink AI AWS resources - review before deployment
+Resources:
+  WarmthLinkTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: warmthlink-records
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+  WarmthLinkAlerts:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: warmthlink-alerts
+Outputs:
+  TableName:
+    Value: !Ref WarmthLinkTable
+  AlertsTopicArn:
+    Value: !Ref WarmthLinkAlerts

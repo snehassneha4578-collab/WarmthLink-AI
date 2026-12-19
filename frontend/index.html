@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6ef">
+  <title>WarmthLink AI | Winter Aid, Connected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">W</span>
+      <span class="brand-copy">WarmthLink<span>AI-powered winter aid</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#mission">Our mission</a>
+      <a href="#donate">Donate</a>
+      <a href="#request">Request aid</a>
+      <a class="nav-cta" href="#matches">Explore matches <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="mission">
+      <div class="hero-copy">
+        <div class="announcement"><span class="live-dot"></span> WINTER AID, CONNECTED BY COMMUNITY</div>
+        <h1>Small acts.<br> <em>Warmer lives.</em></h1>
+        <p class="hero-description">A smarter way to connect people who can give with communities who need warmth. Every donation matters. Every connection counts.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#donate">Give warmth <span>↗</span></a>
+          <a class="button secondary" href="#request">Request support</a>
+        </div>
+        <div class="hero-note"><span class="note-icon">✳</span> Built for people. Powered by community.</div>
+      </div>
+      <div class="hero-art">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="warmth-illustration">
+          <div class="sun-disc"></div>
+          <div class="scarf scarf-back"></div>
+          <div class="scarf scarf-front"></div>
+          <div class="art-spark spark-one">✳</div>
+          <div class="art-spark spark-two">✦</div>
+          <div class="art-spark spark-three">·</div>
+        </div>
+        <div class="art-caption"><span class="caption-icon">♥</span><span><strong>Share a little warmth</strong><small>Make a meaningful difference</small></span></div>
+        <span class="floating-tag tag-top">Give what you can</span>
+        <span class="floating-tag tag-bottom">Together, we care</span>
+      </div>
+    </section>
+
+    <section class="impact-section">
+      <div class="section-kicker">OUR COMMUNITY IMPACT</div>
+      <div class="stats">
+        <article class="stat-card"><span class="stat-icon">♡</span><div><strong id="sd">0</strong><small>Donations registered</small></div></article>
+        <article class="stat-card"><span class="stat-icon">⌂</span><div><strong id="sr">0</strong><small>Shelter requests</small></div></article>
+        <article class="stat-card"><span class="stat-icon">✳</span><div><strong id="si">0</strong><small>Items available</small></div></article>
+        <article class="stat-card"><span class="stat-icon">✓</span><div><strong id="sf">0</strong><small>Deliveries fulfilled</small></div></article>
+      </div>
+    </section>
+
+    <section class="intro-row">
+      <div><span class="section-kicker">BE PART OF THE CHANGE</span><h2>Warmth starts with <em>you.</em></h2></div>
+      <p>Whether you have something to give or need a helping hand, there is a place for you here.</p>
+    </section>
+
+    <section class="forms">
+      <article class="panel form-panel donor-panel" id="donate">
+        <div class="panel-heading"><span class="panel-icon donor-icon">↗</span><span class="panel-tag">FOR DONORS</span></div>
+        <h2>Give the gift of warmth.</h2>
+        <p class="panel-description">Have extra winter essentials? Let them find someone who needs them.</p>
+        <form id="df">
+          <label>Your name<input name="donor_name" required minlength="2" placeholder="Enter your name"></label>
+          <div class="two">
+            <label>Choose an item<select name="item_type"><option>blanket</option><option>jacket</option><option>sweater</option><option>socks</option><option>other</option></select></label>
+            <label>Quantity<input name="quantity" type="number" min="1" max="10000" value="10"></label>
+          </div>
+          <label>Pickup location<input name="location" required placeholder="Area, city"></label>
+          <label>Contact (optional)<input name="contact" placeholder="Phone or email"></label>
+          <button class="button primary submit-button" type="submit">Register donation <span>→</span></button>
+        </form>
+        <p id="dm" class="msg" aria-live="polite"></p>
+      </article>
+
+      <article class="panel form-panel request-panel" id="request">
+        <div class="panel-heading"><span class="panel-icon request-icon">♡</span><span class="panel-tag">FOR SHELTERS</span></div>
+        <h2>Ask. We are here.</h2>
+        <p class="panel-description">Tell us what your organisation needs. We will help find a match.</p>
+        <form id="rf">
+          <label>Shelter / organisation<input name="shelter_name" required minlength="2" placeholder="Organisation name"></label>
+          <div class="two">
+            <label>Needed item<select name="item_type"><option>blanket</option><option>jacket</option><option>sweater</option><option>socks</option><option>other</option></select></label>
+            <label>Quantity<input name="quantity" type="number" min="1" max="10000" value="10"></label>
+          </div>
+          <label>Location<input name="location" required placeholder="Area, city"></label>
+          <label>Urgency<select name="urgency"><option>normal</option><option>high</option><option>critical</option></select></label>
+          <label>Additional notes<textarea name="notes" rows="2" placeholder="Anything else we should know?"></textarea></label>
+          <button class="button dark-button submit-button" type="submit">Submit a request <span>→</span></button>
+        </form>
+        <p id="rm" class="msg" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="matches-section" id="matches">
+      <div class="section-heading">
+        <div><span class="section-kicker">MAKING CONNECTIONS</span><h2>Where help meets <em>hope.</em></h2><p>Smart matches connect available donations with shelter needs.</p></div>
+        <button class="button secondary refresh-button" id="refresh" type="button">↻ Refresh matches</button>
+      </div>
+      <div id="ml"><p class="empty">Loading opportunities...</p></div>
+    </section>
+
+    <section class="volunteer-section">
+      <div class="section-heading">
+        <div><span class="section-kicker">THE PEOPLE WHO MAKE IT HAPPEN</span><h2>Volunteer <em>workspace.</em></h2><p>Track the deliveries you have claimed and help complete the journey.</p></div>
+        <span class="volunteer-badge">✳ Community powered</span>
+      </div>
+      <div id="dl"><p class="empty">No claimed deliveries yet.</p></div>
+    </section>
+
+    <section class="closing-banner">
+      <div><span class="section-kicker">A LITTLE KINDNESS GOES A LONG WAY</span><h2>Let's make this winter <em>warmer.</em></h2><p>One donation. One connection. One warmer tomorrow.</p></div>
+      <a class="button cream-button" href="#donate">Be the reason someone smiles ↗</a>
+      <span class="banner-decoration">✳</span>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#"><span class="brand-mark">W</span><span class="brand-copy">WarmthLink<span>AI-powered winter aid</span></span></a>
+    <div class="footer-note">Made with care by EdgeSentinels · WinterHacks 2026<br><small>Demo application. Verify organisations and requests before real-world distribution.</small></div>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

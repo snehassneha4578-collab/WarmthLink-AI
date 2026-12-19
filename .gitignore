@@ -1,0 +1,27 @@
+﻿# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+
+# AWS build output
+.aws-sam/
+
+# Backups
+backup*/
+
+# Operating system
+.DS_Store
+Thumbs.db
