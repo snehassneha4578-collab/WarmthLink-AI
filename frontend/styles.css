@@ -125,3 +125,129 @@ footer { max-width: 1160px; margin: auto; padding: 32px 28px 38px; display: flex
   footer { align-items: flex-start; flex-direction: column; }.footer-note { text-align: left; }
 }
 @media(max-width:360px) { .two { grid-template-columns: 1fr; }.hero h1 { font-size: 51px; }.stats { gap: 8px; }.stat-card { gap: 8px; padding: 11px; }.stat-card strong { font-size: 22px; } }
+
+/* WarmthLink responsive hero-label fix */
+.art-caption {
+  box-sizing: border-box;
+  max-width: calc(100% - 44px);
+  z-index: 3;
+}
+.art-caption > span:last-child { min-width: 0; }
+.art-caption strong,
+.art-caption small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.floating-tag {
+  box-sizing: border-box;
+  max-width: calc(100% - 32px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  z-index: 4;
+}
+@media (max-width: 600px) {
+  .hero-art { min-height: 350px; }
+  .art-caption {
+    left: 14px;
+    bottom: 14px;
+    max-width: calc(100% - 28px);
+    padding: 10px 12px;
+  }
+  .tag-top { top: 16px; right: 14px; }
+  .tag-bottom { bottom: 88px; right: 14px; }
+}
+@media (max-width: 360px) {
+  .art-caption {
+    left: 10px;
+    max-width: calc(100% - 20px);
+    gap: 7px;
+  }
+  .art-caption strong { font-size: 9px; }
+  .art-caption small { font-size: 8px; }
+}
+
+/* Final floating-label clipping correction */
+.hero-art .floating-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100% - 40px);
+  min-height: 34px;
+  padding: 8px 14px;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-align: center;
+}
+
+.hero-art .tag-top {
+  top: 22px;
+  right: 20px;
+}
+
+.hero-art .tag-bottom {
+  right: 20px;
+  bottom: 88px;
+}
+
+@media (max-width: 600px) {
+  .hero-art .tag-top {
+    top: 16px;
+    right: 14px;
+  }
+  .hero-art .tag-bottom {
+    right: 14px;
+    bottom: 92px;
+  }
+}
+
+/* Top label: prevent text wrapping and edge clipping */
+.hero-art .tag-top {
+  left: 16px;
+  right: auto;
+  top: 22px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  min-height: 36px;
+  height: auto;
+  padding: 10px 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: visible;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .hero-art .tag-top {
+    left: 14px;
+    right: auto;
+    top: 16px;
+  }
+}
+
+/* Final fix: give the complete top label enough horizontal room */
+.hero-art .tag-top {
+  left: 12px;
+  right: 12px;
+  top: 16px;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  height: auto;
+  min-height: 38px;
+  padding: 10px 8px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+  font-size: 10px;
+  line-height: 1.4;
+  z-index: 10;
+}
