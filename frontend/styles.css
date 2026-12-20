@@ -251,3 +251,26 @@ footer { max-width: 1160px; margin: auto; padding: 32px 28px 38px; display: flex
   line-height: 1.4;
   z-index: 10;
 }
+
+/* Final live hero label visibility correction */
+.hero-art .tag-top {
+  left: auto;
+  right: 14px;
+  top: 16px;
+  width: 160px;
+  min-width: 160px;
+  max-width: calc(100% - 28px);
+  height: auto;
+  min-height: 38px;
+  box-sizing: border-box;
+  padding: 10px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  font-size: 10px;
+  line-height: 1.4;
+  z-index: 20;
+}
