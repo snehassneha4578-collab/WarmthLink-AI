@@ -274,3 +274,25 @@ footer { max-width: 1160px; margin: auto; padding: 32px 28px 38px; display: flex
   line-height: 1.4;
   z-index: 20;
 }
+
+/* WarmthLink complete label fix */
+.hero-art .tag-top {
+  left: auto;
+  right: 14px;
+  width: max-content;
+  min-width: 0;
+  max-width: calc(100% - 28px);
+  height: auto;
+  min-height: 38px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: normal;
+  overflow-wrap: normal;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.4;
+  z-index: 20;
+}
